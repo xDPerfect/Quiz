@@ -11,6 +11,7 @@ namespace QuizNamespace
 {
     class TopResultManager
     {
+        //Вывод топ20 по конкретной викторине
         public static void ShowTop20(string topResultsPath)
         {
             Console.Clear();
@@ -19,7 +20,7 @@ namespace QuizNamespace
 
             DisplayTopResults(topResultsPath, discipline);
         }
-
+        //Выбор дисциплины для отображения
         private static string? ChooseDisciplineForTop()
         {
             Console.WriteLine("Выберите дисциплину для просмотра топа:");
@@ -67,7 +68,7 @@ namespace QuizNamespace
                     }
             }
         }
-
+        //Запрос на вывод топ20
         private static void DisplayTopResults(string topResultsPath, string discipline)
         {
             if (!File.Exists(topResultsPath))

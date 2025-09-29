@@ -17,6 +17,7 @@ namespace QuizNamespace
             UserPath = path;
             Options = options;
         }
+        //Загрузка пользователей из файла
         public List<User> LoadUsers()
         {
             if (!File.Exists(UserPath))
@@ -37,6 +38,7 @@ namespace QuizNamespace
                 return [];
             }
         }
+        //Сохранение пользователей в файл
         public bool SaveUsers(List<User> users)
         {
             try
@@ -51,11 +53,13 @@ namespace QuizNamespace
                 return false;
             }
         }
+        //Проверка на успешный вход в учетную запись
         public bool LogInUser(string login, string? password, List<User> users, out User? user)
         {
             user = users.FirstOrDefault(u => u.Login == login && u.Password == password);
             return user != null;
         }
+        //Регистрация и проверка на успешную запись в файл
         public bool RegisterUser(string login, string? password, DateTime birthDate, List<User> users)
         {
             users.Add(new User { Login = login, Password = password, BirthDate = birthDate });

@@ -9,16 +9,19 @@ namespace QuizNamespace
 {
     class QuizManager
     {
+        //Точка запуска викторины
         public void StartQuiz(User user, List<User> users, string userPath, JsonSerializerOptions options)
         {
             Console.Clear();
             ChooseDiscipline(user, users, userPath, options);
         }
+        //Вывод правил
         private void PrintRules()
         {
             Console.WriteLine("Вам будет предложено 20 вопросов. Вы должны будете выбрать правильный вариант ответа и ввести его номер в консоль.");
             Console.WriteLine("Если вы введете что-то иное, этот ответ будет считаться неверным.\n");
         }
+        //Выбор дисциплины и переход к викторине
         private void ChooseDiscipline(User user, List<User> users, string userPath, JsonSerializerOptions options)
         {
             while (true)
@@ -56,6 +59,7 @@ namespace QuizNamespace
                 Console.ReadLine();
             }
         }
+        //Запрос дисциплины в виде строки (для загрузки вопросов из нужного файла)
         private string GetDisciplineByChoice(int choice)
         {
             switch(choice)
@@ -98,6 +102,7 @@ namespace QuizNamespace
                     }
             }
         }
+        //Загрузка вопросов, прохождение викторины и сохранение результатов
         private void PlayQuiz(User user, string discipline, List<User> users, string userPath, JsonSerializerOptions options)
         {
             Quiz quiz = new()
@@ -122,6 +127,7 @@ namespace QuizNamespace
                 Console.WriteLine("Ошибка при выполнении викторины.");
             }
         }
+        //Загрузка вопросов для дисциплины из соответствующего файла
         private void LoadQuestionsForQuiz(Quiz quiz, string discipline)
         {
             switch (discipline)
@@ -158,6 +164,7 @@ namespace QuizNamespace
                     }
             }
         }
+        //Запись данных о пользователе в файл (update)
         private void SaveUsers(List<User> users, string userPath, JsonSerializerOptions options)
         {
             try

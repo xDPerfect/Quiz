@@ -12,7 +12,7 @@ namespace QuizNamespace
         public string? Password { get; set; }
         public DateTime BirthDate { get; set; }
         public Dictionary<string, List<int>> Results { get; set; } = [];
-
+        //Смена настроек
         public void ChangeSettings()
         {
             Console.Clear();
@@ -40,7 +40,7 @@ namespace QuizNamespace
                         {
                             Console.WriteLine("Введите старый пароль.");
                             string oldPassword = Console.ReadLine();
-                            if ((oldPassword ?? "") != (Password ?? ""))
+                            if (oldPassword != Password)
                             {
                                 Console.WriteLine("Неверный пароль. Нажмите Enter, чтобы продолжить.");
                                 Console.ReadLine();
@@ -98,6 +98,7 @@ namespace QuizNamespace
                 }
             }
         }
+        //Сохранение результатов викторины в личную статистику пользователя
         public void SaveResults(string discipline, int result)
         {
             if(Results == null)
@@ -108,6 +109,7 @@ namespace QuizNamespace
             }
             Results[discipline].Add(result);
         }
+        //Вывод статистики в консоль
         public void PrintResults()
         {
             Console.Clear();

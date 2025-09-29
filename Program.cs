@@ -12,6 +12,7 @@ User CurrentUser = new();
 UserManager UserManager = new(UserPath, Options);
 QuizManager QuizManager = new();
 
+//Непустой ввод (для логина)
 string GetNonEmptyInput(string str)
 {
     string? input;
@@ -24,6 +25,7 @@ string GetNonEmptyInput(string str)
     } while (string.IsNullOrWhiteSpace(input));
     return input;
 }
+//Дата рождения
 DateTime GetBirthDate()
 {
     while (true)
@@ -37,7 +39,7 @@ DateTime GetBirthDate()
         Console.WriteLine("Некорректная дата. Попробуйте еще раз.");
     }
 }
-
+//Процесс входа в учетную запись
 void Login()
 {
     Console.Clear();
@@ -55,7 +57,7 @@ void Login()
         Console.ReadLine();
     }
 }
-
+//Процесс регистрации учетной записи
 void Registration()
 {
     Console.Clear();
@@ -78,7 +80,7 @@ void Registration()
         Console.ReadLine();
     }
 }
-
+//Стартовое меню входа
 void StartMenu()
 {
     while(true)
@@ -118,7 +120,7 @@ void StartMenu()
         }
     }
 }
-
+//Основное меню программы
 void Menu()
 {    
     while(true)
@@ -181,6 +183,6 @@ void Menu()
         }
     }
 }
-
+//Предварительная загрузка пользователей из файла и запуск
 Users = UserManager.LoadUsers();
 StartMenu();

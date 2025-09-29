@@ -16,6 +16,7 @@ namespace QuizNamespace
         public string Discipline { get; set; }
         public List<Question> Questions { get; set; }     
         
+        //Загрузка вопросов из файла для конкретной викторины
         public void LoadQuestions(string filename)
         {
             if (!File.Exists(filename))
@@ -26,42 +27,35 @@ namespace QuizNamespace
             string json = File.ReadAllText(filename);
             if (string.IsNullOrWhiteSpace(json))
             {
-                Console.WriteLine("Файл пуст.");
+                Console.WriteLine("Файл пустой.");
                 Questions = [];
                 return;
             }
             Questions = JsonSerializer.Deserialize<List<Question>>(json) ?? [];
             
         }
+        //Загрузка вопросов из всех файлов для смешанной викторины и случайный выбор 20ти из них
         public void LoadAll()
         {
-            if (!File.Exists("History.json") ||
-                !File.Exists("Geography.json") ||
-                !File.Exists("Biology.json") ||
-                !File.Exists("Math.json") ||
-                !File.Exists("Literature.json"))
+            string[] filepaths = { "History.json", "Geography.json", "Biology.json", "Math.json", "Literature.json" };         
+            foreach (string filepath in filepaths)
             {
-                Console.WriteLine("Ошибка открытия файла.");
-                return;
-            }            
+                if (!File.Exists(filepath))
+                {
+                    Console.WriteLine($"Ошибка открытия файла {filepath}.");
+                    return;
+                }    
+            }
             Questions = [];
-            string[] filepaths = { "History.json", "Geography.json", "Biology.json", "Math.json", "Literature.json" };
             List<Question> AllQuestions = [];
             foreach (string filepath in filepaths)
             {
                 try
                 {
-                    if (File.Exists(filepath))
-                    {
-                        string json = File.ReadAllText(filepath);
-                        var questionsFromFile = JsonSerializer.Deserialize<List<Question>>(json);
-                        if(questionsFromFile != null)
-                            AllQuestions.AddRange(questionsFromFile);
-                    }
-                    else
-                    {
-                        Console.WriteLine($"Файл не найден: {filepath}");
-                    }
+                    string json = File.ReadAllText(filepath);
+                    var questionsFromFile = JsonSerializer.Deserialize<List<Question>>(json);
+                    if(questionsFromFile != null)
+                        AllQuestions.AddRange(questionsFromFile);                 
                 }
                 catch (Exception ex)
                 {
@@ -82,6 +76,7 @@ namespace QuizNamespace
                 AllQuestions.RemoveAt(index);
             }            
         }
+        //Процесс самой викторины
         public int PlayQuiz()
         {
             int CorrectAnswersCount = 0;
@@ -111,7 +106,7 @@ namespace QuizNamespace
                 return -1; 
             }
         }
-
+        //Сохранение результатов в топ20
         public void SaveResultToTop(string userLogin, int score)
         {
             string topResultsPath = "TopResults.json";
